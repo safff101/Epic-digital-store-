@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NextPremium BD — সকল প্রিমিয়াম সার্ভিস এখন সাশ্রয়ী মূল্যে!</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Hind Siliguri + Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Hind Siliguri"', '"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #05050a;
+            color: #f1f5f9;
+            font-family: 'Hind Siliguri', 'Inter', sans-serif;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(circle at 12% 14%, rgba(139, 92, 246, 0.16) 0%, transparent 40%),
+                radial-gradient(circle at 88% 12%, rgba(99, 102, 241, 0.15) 0%, transparent 38%),
+                radial-gradient(circle at 50% 92%, rgba(6, 182, 212, 0.12) 0%, transparent 45%);
+            background-attachment: fixed;
+        }
+
+        .glass {
+            background: rgba(15, 16, 30, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-strong {
+            background: rgba(9, 10, 20, 0.96);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #c084fc 0%, #818cf8 48%, #22d3ee 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .neon-btn {
+            background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 52%, #06b6d4 100%);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+        }
+        .neon-btn:hover {
+            box-shadow: 0 0 26px rgba(99, 102, 241, 0.55);
+            transform: translateY(-1px);
+            filter: brightness(1.08);
+        }
+
+        .service-card {
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(129, 140, 248, 0.55);
+            box-shadow: 0 18px 36px -14px rgba(124, 58, 237, 0.38);
+        }
+
+        @keyframes pulse-live {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+        .live-dot { animation: pulse-live 1.6s infinite; }
+
+        @keyframes popIn {
+            0% { transform: scale(0.95); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .modal-pop { animation: popIn 0.2s ease-out; }
+
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #05050a; }
+        ::-webkit-scrollbar-thumb { background: #272a45; border-radius: 99px; }
+        ::-webkit-scrollbar-thumb:hover { background: #6366f1; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed top-5 right-5 z-[120] flex flex-col gap-2.5 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
+
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-50 glass border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+            <!-- Brand -->
+            <a href="#home" id="brand-logo-link" class="flex items-center gap-2.5 shrink-0">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-600 via-indigo-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-violet-500/30">
+                    <i class="fa-solid fa-bolt text-white text-lg"></i>
+                </div>
+                <div class="leading-tight">
+                    <span class="text-lg sm:text-xl font-bold tracking-tight text-white">Next<span class="gradient-text">Premium</span></span>
+                    <span class="block text-[10px] sm:text-xs text-cyan-400 font-semibold -mt-1 tracking-wider uppercase">BD</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+                <a href="#services" id="nav-services-link" class="hover:text-white transition">Services</a>
+                <button type="button" id="nav-track-link" class="hover:text-white transition">Track Order</button>
+            </nav>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center gap-2 sm:gap-2.5">
+                <!-- Auth Buttons (Logged Out) -->
+                <div id="nav-auth-buttons" class="flex items-center gap-1.5 sm:gap-2">
+                    <button type="button" id="open-login-btn" class="px-3 sm:px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs sm:text-sm font-semibold text-slate-200 transition">
+                        Login
+                    </button>
+                    <button type="button" id="open-register-btn" class="px-3 sm:px-3.5 py-2 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:brightness-110 text-xs sm:text-sm font-semibold text-white shadow-lg shadow-violet-500/20 transition">
+                        Register
+                    </button>
+                </div>
+
+                <!-- Logged-in User Dropdown -->
+                <div id="nav-user-menu" class="hidden relative">
+                    <button type="button" id="user-menu-toggle" class="inline-flex items-center gap-2 px-3 sm:px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 text-xs sm:text-sm font-semibold text-emerald-200 transition">
+                        <i class="fa-solid fa-circle-user text-emerald-400 text-base"></i>
+                        <span id="nav-user-name" class="max-w-[90px] sm:max-w-[130px] truncate">User</span>
+                        <i class="fa-solid fa-chevron-down text-[10px]"></i>
+                    </button>
+                    <div id="user-dropdown" class="hidden absolute right-0 mt-2 w-56 glass-strong rounded-2xl border border-white/15 shadow-2xl overflow-hidden z-50">
+                        <div class="px-4 py-3 border-b border-white/10 bg-white/5">
+                            <p id="dropdown-full-name" class="text-sm font-bold text-white truncate">User</p>
+                            <p id="dropdown-user-meta" class="text-[11px] text-cyan-300 truncate">@username</p>
+                        </div>
+                        <button type="button" id="btn-my-orders" class="w-full text-left px-4 py-2.5 text-sm text-slate-200 hover:bg-white/10 flex items-center gap-2.5 transition">
+                            <i class="fa-solid fa-box-open text-cyan-400"></i> My Orders
+                        </button>
+                        <button type="button" id="btn-open-admin" class="hidden w-full text-left px-4 py-2.5 text-sm text-violet-300 hover:bg-violet-500/15 flex items-center gap-2.5 transition border-t border-white/5">
+                            <i class="fa-solid fa-shield-halved text-violet-400"></i> Admin Panel
+                        </button>
+                        <button type="button" id="btn-logout-user" class="w-full text-left px-4 py-2.5 text-sm text-rose-300 hover:bg-rose-500/15 flex items-center gap-2.5 transition border-t border-white/5">
+                            <i class="fa-solid fa-right-from-bracket"></i> Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- STOREFRONT VIEW -->
+    <main id="storefront-view" class="flex-1">
+        <!-- Hero Section -->
+        <section id="home" class="relative pt-14 pb-12 sm:pt-24 sm:pb-16 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-5xl mx-auto text-center">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass border border-indigo-400/30 text-xs sm:text-sm text-cyan-300 font-medium mb-6">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 live-dot"></span>
+                    <span>বাংলাদেশের বিশ্বস্ত ডিজিটাল সার্ভিস স্টোর</span>
+                </div>
+
+                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight text-white mb-5">
+                    ✨ সকল <span class="gradient-text">প্রিমিয়াম সার্ভিস</span><br class="hidden sm:inline"> এখন সাশ্রয়ী মূল্যে!
+                </h1>
+
+                <p class="text-sm sm:text-lg text-slate-300 max-w-2xl mx-auto mb-8 leading-relaxed">
+                    Netflix, YouTube Premium, ChatGPT Plus, Claude Pro, Canva Pro সহ সকল জনপ্রিয় অরিজিনাল সাবস্ক্রিপশন নিন মুহূর্তেই। বিকাশ ও নগদে সহজ পেমেন্ট এবং দ্রুত ডেলিভারি!
+                </p>
+
+                <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+                    <a href="#services" class="neon-btn inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl text-white font-bold text-sm sm:text-base shadow-xl">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span>সার্ভিসগুলো দেখুন</span>
+                    </a>
+                    <button type="button" id="hero-track-btn" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl glass hover:bg-white/10 text-slate-100 font-semibold text-sm sm:text-base border border-white/15 transition">
+                        <i class="fa-solid fa-truck-fast text-cyan-400"></i>
+                        <span>অর্ডার ট্র্যাক করুন</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Catalog Section -->
+        <section id="services" class="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-widest text-cyan-400">আমাদের সার্ভিস সমূহ</span>
+                    <h2 class="text-2xl sm:text-4xl font-bold text-white mt-1">জনপ্রিয় প্রিমিয়াম প্যাকেজ</h2>
+                </div>
+
+                <!-- Category Filter Tabs -->
+                <div id="category-tabs" class="flex flex-wrap gap-2">
+                    <button type="button" data-cat="All" class="cat-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-violet-600 to-cyan-600 text-white shadow-lg transition">All (11)</button>
+                    <button type="button" data-cat="Entertainment" class="cat-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold glass text-slate-300 hover:text-white hover:bg-white/10 transition">Entertainment</button>
+                    <button type="button" data-cat="AI & Productivity" class="cat-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold glass text-slate-300 hover:text-white hover:bg-white/10 transition">AI &amp; Productivity</button>
+                    <button type="button" data-cat="Social & Design" class="cat-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold glass text-slate-300 hover:text-white hover:bg-white/10 transition">Social &amp; Design</button>
+                </div>
+            </div>
+
+            <!-- Cards Grid -->
+            <div id="services-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"></div>
+        </section>
+
+        <!-- Quick Track Banner -->
+        <section class="py-12 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+            <div class="glass rounded-3xl p-6 sm:p-9 border border-indigo-500/25 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="text-center md:text-left">
+                    <h3 class="text-xl sm:text-2xl font-bold text-white mb-1.5">আপনার অর্ডারটি <span class="text-cyan-400">লাইভ ট্র্যাক</span> করুন</h3>
+                    <p class="text-sm text-slate-300">অর্ডার আইডি (যেমন: NP-12345) দিয়ে মুহূর্তেই আপনার অর্ডারের স্ট্যাটাস জানুন।</p>
+                </div>
+                <form id="quick-track-form" class="w-full md:w-auto flex flex-col sm:flex-row gap-2.5">
+                    <input id="quick-track-input" type="text" required placeholder="অর্ডার আইডি (NP-XXXXX)..." class="px-4 py-3 rounded-xl bg-black/70 border border-white/15 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-cyan-400 w-full sm:w-60 uppercase">
+                    <button type="submit" class="neon-btn px-6 py-3 rounded-xl text-sm font-bold text-white whitespace-nowrap">
+                        <i class="fa-solid fa-magnifying-glass mr-1.5"></i> ট্র্যাক করুন
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- ADMIN PANEL VIEW -->
+    <section id="admin-panel-view" class="hidden flex-1 py-8 sm:py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-7">
+            <div>
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-semibold mb-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 live-dot"></span>
+                    <span>Live Sync Active</span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white">Admin Panel — NextPremium BD</h2>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+                <button type="button" id="btn-back-store" class="px-4 py-2.5 rounded-xl glass hover:bg-white/10 text-sm font-medium text-slate-200 transition">
+                    <i class="fa-solid fa-store mr-1.5 text-cyan-400"></i> Storefront
+                </button>
+                <button type="button" id="btn-admin-logout" class="px-4 py-2.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/30 text-sm font-semibold text-rose-300 transition">
+                    <i class="fa-solid fa-right-from-bracket mr-1.5"></i> Logout
+                </button>
+            </div>
+        </div>
+
+        <!-- KPI Summary Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-7">
+            <div class="glass rounded-2xl p-5 border-l-4 border-violet-500">
+                <p class="text-xs sm:text-sm text-slate-400 mb-1">Total Orders</p>
+                <p id="kpi-total-orders" class="text-2xl sm:text-3xl font-extrabold text-white">0</p>
+            </div>
+            <div class="glass rounded-2xl p-5 border-l-4 border-amber-400">
+                <p class="text-xs sm:text-sm text-slate-400 mb-1">Pending</p>
+                <p id="kpi-pending-orders" class="text-2xl sm:text-3xl font-extrabold text-amber-300">0</p>
+            </div>
+            <div class="glass rounded-2xl p-5 border-l-4 border-emerald-400">
+                <p class="text-xs sm:text-sm text-slate-400 mb-1">Completed</p>
+                <p id="kpi-completed-orders" class="text-2xl sm:text-3xl font-extrabold text-emerald-300">0</p>
+            </div>
+            <div class="glass rounded-2xl p-5 border-l-4 border-cyan-400">
+                <p class="text-xs sm:text-sm text-slate-400 mb-1">Total Revenue (৳)</p>
+                <p id="kpi-total-revenue" class="text-2xl sm:text-3xl font-extrabold text-cyan-300">0৳</p>
+            </div>
+        </div>
+
+        <!-- Tabs & Filter Bar -->
+        <div class="glass rounded-2xl p-4 mb-5 flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+            <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="admin-tab-orders" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-violet-600 to-cyan-600 text-white shadow transition">
+                    <i class="fa-solid fa-cart-shopping mr-1.5"></i> Orders (<span id="admin-orders-count">0</span>)
+                </button>
+                <button type="button" id="admin-tab-users" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold glass text-slate-300 hover:text-white hover:bg-white/10 transition">
+                    <i class="fa-solid fa-users mr-1.5 text-cyan-400"></i> Registered Users (<span id="admin-users-count">0</span>)
+                </button>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5 flex-1 md:justify-end">
+                <input id="admin-search-input" type="text" placeholder="Search ID, name, service, email, WhatsApp, TrxID..." class="px-4 py-2.5 rounded-xl bg-black/70 border border-white/10 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-violet-400 flex-1 max-w-sm">
+                <select id="admin-status-filter" class="px-3.5 py-2.5 rounded-xl bg-black/70 border border-white/10 text-sm text-slate-200 focus:outline-none focus:border-violet-400">
+                    <option value="All">All Status</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Processing">Processing</option>
+                    <option value="Completed">Completed</option>
+                    <option value="Cancelled">Cancelled</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Orders Table -->
+        <div id="admin-orders-section" class="glass rounded-2xl overflow-hidden border border-white/10">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse min-w-[920px]">
+                    <thead>
+                        <tr class="bg-white/5 border-b border-white/10 text-xs uppercase tracking-wider text-slate-400">
+                            <th class="py-3.5 px-4">Order ID &amp; Time</th>
+                            <th class="py-3.5 px-4">Customer / Delivery</th>
+                            <th class="py-3.5 px-4">Service &amp; Plan</th>
+                            <th class="py-3.5 px-4">Price</th>
+                            <th class="py-3.5 px-4">Payment &amp; TrxID</th>
+                            <th class="py-3.5 px-4">Status</th>
+                            <th class="py-3.5 px-4 text-right">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-orders-tbody" class="divide-y divide-white/5 text-sm"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Registered Users Table -->
+        <div id="admin-users-section" class="hidden glass rounded-2xl overflow-hidden border border-white/10">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse min-w-[650px]">
+                    <thead>
+                        <tr class="bg-white/5 border-b border-white/10 text-xs uppercase tracking-wider text-slate-400">
+                            <th class="py-3.5 px-4">Name</th>
+                            <th class="py-3.5 px-4">Username</th>
+                            <th class="py-3.5 px-4">Email</th>
+                            <th class="py-3.5 px-4 text-right">Order Count</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-users-tbody" class="divide-y divide-white/5 text-sm"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="glass border-t border-white/10 mt-auto py-7 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div>
+                <p class="text-sm font-bold text-white">Next<span class="gradient-text">Premium</span> BD</p>
+                <p class="text-xs text-slate-400 mt-0.5">© 2026 NextPremium BD. সকল স্বত্ব সংরক্ষিত।</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-2.5 text-xs text-slate-300">
+                <span class="px-3 py-1.5 rounded-lg bg-pink-500/15 border border-pink-400/25 text-pink-300 font-semibold">bKash: 01975-025703</span>
+                <span class="px-3 py-1.5 rounded-lg bg-orange-500/15 border border-orange-400/25 text-orange-300 font-semibold">Nagad: 01846-008588</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= MODALS ================= -->
+
+    <!-- 1. Auth Modal (Login / Register) -->
+    <div id="auth-modal" data-modal-backdrop="true" class="hidden fixed inset-0 z-[80] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="glass-strong rounded-3xl w-full max-w-md border border-indigo-400/30 shadow-2xl modal-pop overflow-hidden my-auto">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-white/5">
+                <h3 id="auth-modal-title" class="text-lg font-bold text-white">Login করুন</h3>
+                <button type="button" id="close-auth-btn" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 text-slate-300 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-6">
+                <div id="auth-order-prompt" class="hidden mb-4 rounded-xl bg-amber-500/15 border border-amber-400/35 px-4 py-2.5 text-xs sm:text-sm font-semibold text-amber-200 flex items-center gap-2">
+                    <i class="fa-solid fa-lock text-amber-400 shrink-0"></i>
+                    <span>অর্ডার করতে অনুগ্রহ করে আগে Login অথবা Register করুন!</span>
+                </div>
+
+                <!-- Switch Tabs -->
+                <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-black/60 border border-white/10 mb-5">
+                    <button type="button" id="tab-login-btn" class="py-2 rounded-xl text-sm font-bold bg-gradient-to-r from-violet-600 to-cyan-600 text-white transition">Login</button>
+                    <button type="button" id="tab-register-btn" class="py-2 rounded-xl text-sm font-semibold text-slate-300 hover:text-white transition">Register</button>
+                </div>
+
+                <!-- Login Form -->
+                <form id="login-form" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-1">Email Address অথবা Username *</label>
+                        <input id="login-identifier" type="text" required placeholder="demo@gmail.com বা demo" class="w-full px-3.5 py-2.5 rounded-xl bg-black/70 border border-white/15 text-sm text-white focus:outline-none focus:border-cyan-400">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-1">Password *</label>
+                        <div class="relative">
+                            <input id="login-password" type="password" required placeholder="আপনার পাসওয়ার্ড" class="w-full px-3.5 py-2.5 pr-11 rounded-xl bg-black/70 border border-white/15 text-sm text-white focus:outline-none focus:border-cyan-400">
+                            <button type="button" id="toggle-login-pw" aria-label="Toggle password visibility" class="absolute inset-y-0 right-0 px-3.5 flex items-center text-slate-400 hover:text-cyan-300 transition">
+                                <i class="fa-regular fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <p id="login-error" class="hidden text-xs text-rose-300 bg-rose-500/15 border border-rose-500/30 rounded-lg px-3 py-2"></p>
+                    <button type="submit" class="neon-btn w-full py-3 rounded-xl text-sm font-bold text-white">
+                        <i class="fa-solid fa-right-to-bracket mr-1.5"></i> Login করুন
+                    </button>
+                    <p class="text-[11px] text-center text-slate-400">Demo Account: <span class="text-cyan-300 font-mono">demo</span> / <span class="text-cyan-300 font-mono">demo@gmail.com</span> | Pass: <span class="text-cyan-300 font-mono">1234</span></p>
+                </form>
+
+                <!-- Register Form -->
+                <form id="register-form" class="hidden space-y-3.5">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-1">Full Name *</label>
+                        <input id="reg-fullname" type="text" required placeholder="যেমন: রাকিব হাসান" class="w-full px-3.5 py-2.5 rounded-xl bg-black/70 border border-white/15 text-sm text-white focus:outline-none focus:border-cyan-400">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-1">Username *</label>
+                        <input id="reg-username" type="text" required placeholder="যেমন: rakib2026" class="w-full px-3.5 py-2.5 rounded-xl bg-black/70 border border-white/15 text-sm text-white lowercase focus:outline-none focus:border-cyan-400">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-1">Email *</label>
+                        <input id="reg-email" type="email" required placeholder="you@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl bg-black/70 border border-white/15 text-sm text-white focus:outline-none focus:border-cyan-400">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-1">Password *</label>
+                        <div class="relative">
+                            <input id="reg-password" type="password" required minlength="4" placeholder="কমপক্ষে ৪ অক্ষর" class="w-full px-3.5 py-2.5 pr-11 rounded-xl bg-black/70 border border-white/15 text-sm text-white focus:outline-none focus:border-cyan-400">
+                            <button type="button" id="toggle-reg-pw" aria-label="Toggle password visibility" class="absolute inset-y-0 right-0 px-3.5 flex items-center text-slate-400 hover:text-cyan-300 transition">
+                                <i class="fa-regular fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <p id="register-error" class="hidden text-xs text-rose-300 bg-rose-500/15 border border-rose-500/30 rounded-lg px-3 py-2"></p>
+                    <button type="submit" class="neon-btn w-full py-3 rounded-xl text-sm font-bold text-white">
+                        <i class="fa-solid fa-user-plus mr-1.5"></i> Register করুন
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Checkout Modal (bKash & Nagad Personal Only) -->
+    <div id="checkout-modal" data-modal-backdrop="true" class="hidden fixed inset-0 z-[80] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="glass-strong rounded-3xl w-full max-w-lg border border-white/15 shadow-2xl modal-pop overflow-hidden my-auto">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-white/5">
+                <div class="flex items-center gap-2.5">
+                    <span id="checkout-emoji" class="text-2xl">🎬</span>
+                    <div>
+                        <h3 class="text-base sm:text-lg font-bold text-white leading-tight">অর্ডার কনফার্ম করুন</h3>
+                        <p id="checkout-summary" class="text-xs text-cyan-300 font-medium"></p>
+                    </div>
+                </div>
+                <button type="button" id="close-checkout-btn" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 text-slate-300 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Checkout Form -->
+            <form id="checkout-form" class="p-6 space-y-4">
+                <div class="rounded-2xl bg-gradient-to-r from-violet-600/20 to-cyan-600/20 border border-indigo-400/30 p-3.5 flex items-center justify-between gap-2">
+                    <div>
+                        <p id="checkout-service-name" class="text-sm font-bold text-white"></p>
+                        <p id="checkout-plan-label" class="text-xs text-slate-300"></p>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-[11px] text-slate-400 block">মোট মূল্য</span>
+                        <span id="checkout-price" class="text-xl font-extrabold text-cyan-300"></span>
+                    </div>
+                </div>
+
+                <!-- Payment Method Selector: bKash & Nagad Only -->
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-2">পেমেন্ট মাধ্যম নির্বাচন করুন *</label>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button type="button" data-pay="bKash" id="pay-btn-bkash" class="pay-btn py-2.5 px-3 rounded-xl border-2 border-pink-500 bg-pink-500/20 text-white text-xs sm:text-sm font-bold transition flex flex-col items-center">
+                            <span>bKash (Personal)</span>
+                            <span class="text-[11px] font-mono text-pink-200">01975-025703</span>
+                        </button>
+                        <button type="button" data-pay="Nagad" id="pay-btn-nagad" class="pay-btn py-2.5 px-3 rounded-xl border border-white/15 bg-white/5 text-slate-300 text-xs sm:text-sm font-bold transition hover:bg-white/10 flex flex-col items-center">
+                            <span>Nagad (Personal)</span>
+                            <span class="text-[11px] font-mono text-orange-200">01846-008588</span>
+                        </button>
+                    </div>
+
+                    <div class="mt-3 rounded-xl bg-black/75 border border-white/10 p-3.5 space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="text-xs sm:text-sm text-slate-200">
+                                <span id="pay-instruction-label" class="font-bold text-pink-400">bKash</span>
+                                <span class="text-slate-400">(Personal):</span>
+                                <span id="pay-number" class="font-mono font-bold text-white ml-1 select-all">01975-025703</span>
+                            </div>
+                            <button type="button" id="copy-pay-num-btn" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs text-cyan-300 font-semibold transition shrink-0">
+                                <i class="fa-regular fa-copy mr-1"></i> Copy
+                            </button>
+                        </div>
+                        <p class="text-sm font-bold text-amber-300 text-center border-t border-white/10 pt-2">
+                            Send Money করুন
+                        </p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-1">যে ইমেইলে সার্ভিস নিবেন (Service Email) *</label>
+                        <input id="cust-service-email" type="email" required placeholder="example@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl bg-black/70 border border-white/15 text-sm text-white focus:outline-none focus:border-cyan-400">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-1">আপনার WhatsApp নাম্বার *</label>
+                        <input id="cust-whatsapp" type="tel" required pattern="[0-9+]{10,15}" placeholder="01XXXXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl bg-black/70 border border-white/15 text-sm text-white font-mono focus:outline-none focus:border-cyan-400">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-1">Sender Phone Number (bKash/Nagad) *</label>
+                        <input id="cust-phone" type="tel" required pattern="[0-9]{11}" maxlength="11" placeholder="01XXXXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl bg-black/70 border border-white/15 text-sm text-white font-mono focus:outline-none focus:border-cyan-400">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-1">Transaction ID (TrxID) *</label>
+                        <input id="cust-trx" type="text" required placeholder="যেমন: 9J4K2L8M" class="w-full px-3.5 py-2.5 rounded-xl bg-black/70 border border-white/15 text-sm text-white uppercase font-mono focus:outline-none focus:border-cyan-400">
+                    </div>
+                </div>
+
+                <button type="submit" class="neon-btn w-full py-3.5 rounded-xl text-sm font-bold text-white shadow-lg">
+                    <i class="fa-solid fa-paper-plane mr-1.5"></i> অর্ডার কনফার্ম করুন
+                </button>
+            </form>
+
+            <!-- Confirmation View -->
+            <div id="checkout-success" class="hidden p-7 text-center space-y-4">
+                <div class="w-16 h-16 mx-auto rounded-full bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-400 text-3xl">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <h4 class="text-xl font-bold text-white">অর্ডার সফলভাবে গৃহীত হয়েছে!</h4>
+                <p class="text-sm text-slate-300">আপনার অর্ডার আইডি সংরক্ষণ করুন:</p>
+                <div class="inline-flex items-center gap-3 px-5 py-3 rounded-2xl bg-black/70 border border-cyan-400/40">
+                    <span id="success-order-id" class="font-mono text-xl font-extrabold text-cyan-300">NP-10000</span>
+                    <button type="button" id="copy-order-id-btn" class="text-xs px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white font-semibold">
+                        <i class="fa-regular fa-copy mr-1"></i> Copy
+                    </button>
+                </div>
+                <div id="success-order-details" class="text-left text-xs bg-black/60 border border-white/10 rounded-2xl p-4 space-y-1.5 text-slate-300"></div>
+                <p class="text-xs text-slate-400">স্ট্যাটাস: <span class="text-amber-300 font-bold">Pending</span> — অ্যাডমিন যাচাই করে শীঘ্রই সক্রিয় করে দেবেন।</p>
+                <button type="button" id="success-done-btn" class="neon-btn w-full py-3 rounded-xl text-sm font-bold text-white">ঠিক আছে</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Track Order / My Orders Modal -->
+    <div id="track-modal" data-modal-backdrop="true" class="hidden fixed inset-0 z-[80] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="glass-strong rounded-3xl w-full max-w-md border border-white/15 shadow-2xl modal-pop overflow-hidden my-auto">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-white/5">
+                <h3 id="track-modal-title" class="text-lg font-bold text-white">Track Order</h3>
+                <button type="button" id="close-track-btn" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 text-slate-300 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <form id="track-modal-form" class="flex gap-2">
+                    <input id="track-modal-input" type="text" required placeholder="Enter Order ID (e.g. NP-12345)" class="flex-1 px-3.5 py-2.5 rounded-xl bg-black/70 border border-white/15 text-sm text-white uppercase focus:outline-none focus:border-cyan-400">
+                    <button type="submit" class="neon-btn px-5 py-2.5 rounded-xl text-sm font-bold text-white">Search</button>
+                </form>
+                <div id="track-results" class="space-y-3 max-h-72 overflow-y-auto"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Clean Vanilla JavaScript (Zero External Dependencies, Zero Inline Handlers) -->
+    <script>
+        (function () {
+            "use strict";
+
+            // ----------------------------------------------------------
+            // 1. STORAGE KEYS & SAFE WRAPPERS
+            // ----------------------------------------------------------
+            var KEYS = {
+                USERS: "np_users",
+                ORDERS: "np_orders",
+                SESSION: "np_current_user"
+            };
+
+            var ADMIN_EMAIL = "hbro9543@gmail.com";
+
+            function safeGet(key, fallback) {
+                try {
+                    var raw = window.localStorage.getItem(key);
+                    return raw ? JSON.parse(raw) : fallback;
+                } catch (e) {
+                    return fallback;
+                }
+            }
+
+            function safeSet(key, val) {
+                try {
+                    window.localStorage.setItem(key, JSON.stringify(val));
+                } catch (e) {
+                    // Gracefully ignore storage errors
+                }
+            }
+
+            function safeRemove(key) {
+                try {
+                    window.localStorage.removeItem(key);
+                } catch (e) {
+                    // Gracefully ignore storage errors
+                }
+            }
+
+            // ----------------------------------------------------------
+            // 2. SERVICES CATALOG (Exact 11 Services & BDT Prices)
+            // ----------------------------------------------------------
+            var SERVICES = [
+                {
+                    id: "crunchyroll", name: "Crunchyroll Premium", emoji: "🍿",
+                    category: "Entertainment", badge: "Popular",
+                    badgeClass: "from-orange-500 to-amber-500",
+                    desc: "HD অ্যানিমে স্ট্রিমিং, কোনো বিজ্ঞাপন ছাড়াই।",
+                    plans: [{ label: "১ মাস", price: 99 }, { label: "৩ মাস", price: 199 }]
+                },
+                {
+                    id: "youtube", name: "YouTube Premium", emoji: "▶️",
+                    category: "Entertainment", badge: "Hot Deal",
+                    badgeClass: "from-red-500 to-rose-500",
+                    desc: "Ad-Free ভিডিও, ব্যাকগ্রাউন্ড প্লে ও YT Music।",
+                    plans: [{ label: "১ মাস", price: 99 }, { label: "৩ মাস", price: 199 }]
+                },
+                {
+                    id: "netflix", name: "Netflix Subscription", emoji: "🎬",
+                    category: "Entertainment", badge: "Best Seller",
+                    badgeClass: "from-rose-600 to-red-700",
+                    desc: "4K Ultra HD মুভি ও সিরিজ, প্রাইভেট প্রোফাইল।",
+                    plans: [{ label: "১ মাস", price: 249 }, { label: "৩ মাস", price: 740 }]
+                },
+                {
+                    id: "google-one", name: "Google One Pro Plan", emoji: "☁️",
+                    category: "AI & Productivity", badge: "Best Value",
+                    badgeClass: "from-sky-500 to-blue-600",
+                    desc: "বিশাল ক্লাউড স্টোরেজ ও প্রিমিয়াম গুগল সুবিধা।",
+                    plans: [{ label: "১৮ মাস", price: 499 }]
+                },
+                {
+                    id: "hoichoi", name: "Hoichoi", emoji: "🎭",
+                    category: "Entertainment", badge: "Trending",
+                    badgeClass: "from-pink-500 to-rose-500",
+                    desc: "বাংলা ওয়েব সিরিজ ও নতুন সিনেমার সেরা প্ল্যাটফর্ম।",
+                    plans: [{ label: "১ মাস", price: 99 }, { label: "৩ মাস", price: 199 }]
+                },
+                {
+                    id: "canva-pro", name: "Canva Pro", emoji: "🎨",
+                    category: "Social & Design", badge: "1 Year Offer",
+                    badgeClass: "from-cyan-500 to-teal-500",
+                    desc: "প্রিমিয়াম টেমপ্লেট, ম্যাজিক রিসাইজ ও ব্যাকগ্রাউন্ড রিমুভার।",
+                    plans: [{ label: "১ বছর", price: 199 }]
+                },
+                {
+                    id: "chatgpt-go", name: "ChatGPT Go", emoji: "🤖",
+                    category: "AI & Productivity", badge: "New",
+                    badgeClass: "from-emerald-500 to-teal-500",
+                    desc: "দ্রুত ও স্মার্ট AI চ্যাট, কাজ ও পড়াশোনার জন্য।",
+                    plans: [{ label: "১ মাস", price: 599 }]
+                },
+                {
+                    id: "chatgpt-plus", name: "ChatGPT Plus", emoji: "🚀",
+                    category: "AI & Productivity", badge: "Pro Choice",
+                    badgeClass: "from-violet-600 to-indigo-600",
+                    desc: "GPT-4o, ইমেজ জেনারেশন, কোডিং ও অ্যাডভান্সড অ্যানালাইসিস।",
+                    plans: [{ label: "১ মাস", price: 2599 }]
+                },
+                {
+                    id: "claude-pro", name: "Claude Pro", emoji: "🧠",
+                    category: "AI & Productivity", badge: "Top AI",
+                    badgeClass: "from-amber-500 to-orange-600",
+                    desc: "দীর্ঘ কনটেক্সট, কোডিং ও প্রফেশনাল রাইটিংয়ের সেরা AI।",
+                    plans: [{ label: "১ মাস", price: 2999 }]
+                },
+                {
+                    id: "muse-ai", name: "Muse AI", emoji: "⚡",
+                    category: "AI & Productivity", badge: "1B Tokens",
+                    badgeClass: "from-fuchsia-500 to-purple-600",
+                    desc: "১ বিলিয়ন টোকেনসহ সুপারফাস্ট AI প্রোডাক্টিভিটি টুল।",
+                    plans: [{ label: "১ বিলিয়ন টোকেন", price: 299 }]
+                },
+                {
+                    id: "fb-verify", name: "Facebook Verification Badge", emoji: "🔵",
+                    category: "Social & Design", badge: "Official",
+                    badgeClass: "from-blue-500 to-cyan-500",
+                    desc: "আপনার ফেসবুক প্রোফাইল বা পেজে ব্লু ব্যাজ ভেরিফিকেশন।",
+                    plans: [{ label: "১ মাস", price: 199 }]
+                }
+            ];
+
+            var PAYMENTS = {
+                bKash: {
+                    number: "01975-025703",
+                    colorClass: "text-pink-400",
+                    activeClass: "border-2 border-pink-500 bg-pink-500/20 text-white"
+                },
+                Nagad: {
+                    number: "01846-008588",
+                    colorClass: "text-orange-400",
+                    activeClass: "border-2 border-orange-500 bg-orange-500/20 text-white"
+                }
+            };
+
+            // ----------------------------------------------------------
+            // 3. CENTRAL APPLICATION STATE
+            // ----------------------------------------------------------
+            var state = {
+                users: [],
+                orders: [],
+                currentUser: null,
+                activeCategory: "All",
+                selectedPlans: {},
+                selectedPayment: "bKash",
+                currentCheckout: null,
+                pendingOrderServiceId: null,
+                isAdminLoggedIn: false,
+                activeAdminTab: "orders"
+            };
+
+            function normalizeIdentity(val) {
+                return String(val || "").trim().toLowerCase();
+            }
+
+            function normalizePassword(val) {
+                return String(val || "").trim();
+            }
+
+            function isAdminUser(user) {
+                return !!(user && normalizeIdentity(user.email) === ADMIN_EMAIL);
+            }
+
+            function loadData() {
+                var users = safeGet(KEYS.USERS, []);
+                if (!Array.isArray(users)) users = [];
+
+                var hasDemo = users.some(function (u) {
+                    return normalizeIdentity(u && u.email) === "demo@gmail.com" || normalizeIdentity(u && u.username) === "demo";
+                });
+                if (!hasDemo) {
+                    users.push({
+                        name: "Demo User",
+                        username: "demo",
+                        email: "demo@gmail.com",
+                        password: "1234",
+                        createdAt: new Date().toISOString()
+                    });
+                    safeSet(KEYS.USERS, users);
+                }
+                state.users = users;
+
+                var orders = safeGet(KEYS.ORDERS, []);
+                state.orders = Array.isArray(orders) ? orders : [];
+
+                var session = safeGet(KEYS.SESSION, null);
+                state.currentUser = (session && session.email) ? session : null;
+            }
+
+            // ----------------------------------------------------------
+            // 4. UTILITIES (Escape, Toast, Copy, Chime, Status Badges)
+            // ----------------------------------------------------------
+            function escapeHtml(str) {
+                return String(str || "")
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;");
+            }
+
+            function formatBDT(num) {
+                return Number(num || 0) + "৳";
+            }
+
+            function showToast(msg, type) {
+                var container = document.getElementById("toast-container");
+                if (!container) return;
+                var styles = {
+                    success: "border-emerald-400/40 bg-emerald-950/95 text-emerald-200",
+                    error: "border-rose-400/40 bg-rose-950/95 text-rose-200",
+                    warning: "border-amber-400/40 bg-amber-950/95 text-amber-200",
+                    info: "border-cyan-400/40 bg-slate-900/95 text-cyan-200"
+                };
+                var el = document.createElement("div");
+                el.className = "pointer-events-auto glass-strong border " + (styles[type] || styles.info) + " rounded-2xl px-4 py-3 text-sm font-medium shadow-2xl modal-pop flex items-center gap-2.5";
+                el.innerHTML = '<i class="fa-solid ' + (type === "success" ? "fa-circle-check" : type === "error" ? "fa-circle-xmark" : "fa-bell") + '"></i><span>' + escapeHtml(msg) + "</span>";
+                container.appendChild(el);
+                setTimeout(function () {
+                    el.style.opacity = "0";
+                    el.style.transition = "opacity 0.3s ease";
+                    setTimeout(function () { el.remove(); }, 300);
+                }, 3200);
+            }
+
+            function copyText(text) {
+                var ta = document.createElement("textarea");
+                ta.value = text;
+                ta.style.position = "fixed";
+                ta.style.opacity = "0";
+                document.body.appendChild(ta);
+                ta.focus();
+                ta.select();
+                try { document.execCommand("copy"); } catch (e) {}
+                document.body.removeChild(ta);
+            }
+
+            function playChime() {
+                try {
+                    var AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioCtx) return;
+                    var ctx = new AudioCtx();
+                    var osc = ctx.createOscillator();
+                    var gain = ctx.createGain();
+                    osc.type = "triangle";
+                    osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+                    osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.12);
+                    gain.gain.setValueAtTime(0.08, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.45);
+                } catch (e) {}
+            }
+
+            function getStatusClass(status) {
+                if (status === "Completed") return "bg-emerald-500/15 text-emerald-300 border-emerald-400/30";
+                if (status === "Processing") return "bg-sky-500/15 text-sky-300 border-sky-400/30";
+                if (status === "Cancelled") return "bg-rose-500/15 text-rose-300 border-rose-400/30";
+                return "bg-amber-500/15 text-amber-300 border-amber-400/30";
+            }
+
+            // ----------------------------------------------------------
+            // 5. RENDER SERVICES GRID
+            // ----------------------------------------------------------
+            function renderServices() {
+                var grid = document.getElementById("services-grid");
+                if (!grid) return;
+
+                var list = state.activeCategory === "All"
+                    ? SERVICES
+                    : SERVICES.filter(function (s) { return s.category === state.activeCategory; });
+
+                grid.innerHTML = list.map(function (svc) {
+                    var pIdx = state.selectedPlans[svc.id] || 0;
+                    var activePlan = svc.plans[pIdx] || svc.plans[0];
+
+                    var planButtons = svc.plans.map(function (pl, i) {
+                        var isAct = i === pIdx;
+                        return '<button type="button" data-action="select-plan" data-service="' + svc.id + '" data-index="' + i + '" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition border ' +
+                            (isAct ? "bg-indigo-600/35 border-indigo-400 text-white" : "bg-white/5 border-white/10 text-slate-300 hover:bg-white/10") +
+                            '">' + escapeHtml(pl.label) + " — " + formatBDT(pl.price) + "</button>";
+                    }).join("");
+
+                    return '<div class="service-card glass rounded-3xl p-6 flex flex-col justify-between border border-white/10">' +
+                        '<div>' +
+                            '<div class="flex items-start justify-between gap-2 mb-4">' +
+                                '<div class="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-2xl">' + svc.emoji + '</div>' +
+                                '<span class="px-2.5 py-1 rounded-full text-[11px] font-bold text-white bg-gradient-to-r ' + svc.badgeClass + '">' + escapeHtml(svc.badge) + '</span>' +
+                            '</div>' +
+                            '<h3 class="text-lg font-bold text-white mb-1">' + escapeHtml(svc.name) + '</h3>' +
+                            '<p class="text-xs sm:text-sm text-slate-400 mb-4">' + escapeHtml(svc.desc) + '</p>' +
+                            '<div class="flex flex-wrap gap-2 mb-5">' + planButtons + '</div>' +
+                        '</div>' +
+                        '<div class="pt-4 border-t border-white/10 flex items-center justify-between gap-3">' +
+                            '<div>' +
+                                '<span class="block text-[11px] text-slate-400">' + escapeHtml(activePlan.label) + '</span>' +
+                                '<span class="text-2xl font-extrabold text-cyan-300">' + formatBDT(activePlan.price) + '</span>' +
+                            '</div>' +
+                            '<button type="button" data-action="order-now" data-service="' + svc.id + '" class="neon-btn px-5 py-2.5 rounded-xl text-sm font-bold text-white whitespace-nowrap">' +
+                                'Order Now <i class="fa-solid fa-arrow-right ml-1"></i>' +
+                            '</button>' +
+                        '</div>' +
+                    '</div>';
+                }).join("");
+            }
+
+            // ----------------------------------------------------------
+            // 6. AUTH UI & MODAL LOGIC
+            // ----------------------------------------------------------
+            function updateAuthUI() {
+                var authBtns = document.getElementById("nav-auth-buttons");
+                var userMenu = document.getElementById("nav-user-menu");
+                var adminDropBtn = document.getElementById("btn-open-admin");
+                if (state.currentUser) {
+                    authBtns.classList.add("hidden");
+                    userMenu.classList.remove("hidden");
+                    var displayName = state.currentUser.name || state.currentUser.fullName || state.currentUser.username;
+                    document.getElementById("nav-user-name").textContent = state.currentUser.username;
+                    document.getElementById("dropdown-full-name").textContent = displayName;
+                    document.getElementById("dropdown-user-meta").textContent = "@" + state.currentUser.username + " • " + state.currentUser.email;
+                    if (adminDropBtn) {
+                        if (isAdminUser(state.currentUser)) {
+                            adminDropBtn.classList.remove("hidden");
+                        } else {
+                            adminDropBtn.classList.add("hidden");
+                        }
+                    }
+                } else {
+                    authBtns.classList.remove("hidden");
+                    userMenu.classList.add("hidden");
+                    document.getElementById("user-dropdown").classList.add("hidden");
+                    if (adminDropBtn) adminDropBtn.classList.add("hidden");
+                }
+            }
+
+            function switchAuthTab(tab) {
+                var loginBtn = document.getElementById("tab-login-btn");
+                var regBtn = document.getElementById("tab-register-btn");
+                var loginForm = document.getElementById("login-form");
+                var regForm = document.getElementById("register-form");
+                document.getElementById("login-error").classList.add("hidden");
+                document.getElementById("register-error").classList.add("hidden");
+
+                if (tab === "login") {
+                    loginBtn.className = "py-2 rounded-xl text-sm font-bold bg-gradient-to-r from-violet-600 to-cyan-600 text-white transition";
+                    regBtn.className = "py-2 rounded-xl text-sm font-semibold text-slate-300 hover:text-white transition";
+                    loginForm.classList.remove("hidden");
+                    regForm.classList.add("hidden");
+                    document.getElementById("auth-modal-title").textContent = "Login করুন";
+                } else {
+                    regBtn.className = "py-2 rounded-xl text-sm font-bold bg-gradient-to-r from-violet-600 to-cyan-600 text-white transition";
+                    loginBtn.className = "py-2 rounded-xl text-sm font-semibold text-slate-300 hover:text-white transition";
+                    regForm.classList.remove("hidden");
+                    loginForm.classList.add("hidden");
+                    document.getElementById("auth-modal-title").textContent = "নতুন অ্যাকাউন্ট Register করুন";
+                }
+            }
+
+            function openAuthModal(tab, fromOrder) {
+                var prompt = document.getElementById("auth-order-prompt");
+                if (fromOrder) prompt.classList.remove("hidden");
+                else prompt.classList.add("hidden");
+                switchAuthTab(tab || "login");
+                document.getElementById("auth-modal").classList.remove("hidden");
+            }
+
+            function closeAuthModal() {
+                document.getElementById("auth-modal").classList.add("hidden");
+            }
+
+            function completeLogin(user) {
+                var normalizedName = String(user.name || user.fullName || user.username || "").trim();
+                state.currentUser = {
+                    name: normalizedName,
+                    username: normalizeIdentity(user.username),
+                    email: normalizeIdentity(user.email)
+                };
+                safeSet(KEYS.SESSION, state.currentUser);
+                updateAuthUI();
+                closeAuthModal();
+                showToast("স্বাগতম, " + state.currentUser.name + "!", "success");
+
+                if (isAdminUser(state.currentUser)) {
+                    state.isAdminLoggedIn = true;
+                    state.pendingOrderServiceId = null;
+                    showAdminPanel();
+                    return;
+                }
+
+                state.isAdminLoggedIn = false;
+                if (state.pendingOrderServiceId) {
+                    var sid = state.pendingOrderServiceId;
+                    state.pendingOrderServiceId = null;
+                    openCheckout(sid);
+                }
+            }
+
+            // ----------------------------------------------------------
+            // 7. CHECKOUT MODAL LOGIC
+            // ----------------------------------------------------------
+            function selectPayment(method) {
+                state.selectedPayment = method;
+                var info = PAYMENTS[method];
+                var bk = document.getElementById("pay-btn-bkash");
+                var ng = document.getElementById("pay-btn-nagad");
+
+                bk.className = "pay-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex flex-col items-center " +
+                    (method === "bKash" ? PAYMENTS.bKash.activeClass : "border border-white/15 bg-white/5 text-slate-300 hover:bg-white/10");
+                ng.className = "pay-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex flex-col items-center " +
+                    (method === "Nagad" ? PAYMENTS.Nagad.activeClass : "border border-white/15 bg-white/5 text-slate-300 hover:bg-white/10");
+
+                var lbl = document.getElementById("pay-instruction-label");
+                lbl.textContent = method;
+                lbl.className = "font-bold " + info.colorClass;
+                document.getElementById("pay-number").textContent = info.number;
+            }
+
+            function openCheckout(serviceId) {
+                if (!state.currentUser) {
+                    state.pendingOrderServiceId = serviceId;
+                    openAuthModal("login", true);
+                    return;
+                }
+                var svc = SERVICES.find(function (s) { return s.id === serviceId; });
+                if (!svc) return;
+                var pIdx = state.selectedPlans[serviceId] || 0;
+                var plan = svc.plans[pIdx] || svc.plans[0];
+
+                state.currentCheckout = { svc: svc, plan: plan };
+
+                document.getElementById("checkout-emoji").textContent = svc.emoji;
+                document.getElementById("checkout-summary").textContent = svc.name + " (" + plan.label + ")";
+                document.getElementById("checkout-service-name").textContent = svc.emoji + " " + svc.name;
+                document.getElementById("checkout-plan-label").textContent = "মেয়াদ: " + plan.label;
+                document.getElementById("checkout-price").textContent = formatBDT(plan.price);
+                document.getElementById("cust-service-email").value = state.currentUser.email || "";
+                document.getElementById("cust-whatsapp").value = "";
+                document.getElementById("cust-phone").value = "";
+                document.getElementById("cust-trx").value = "";
+
+                selectPayment("bKash");
+                document.getElementById("checkout-form").classList.remove("hidden");
+                document.getElementById("checkout-success").classList.add("hidden");
+                document.getElementById("checkout-modal").classList.remove("hidden");
+            }
+
+            function closeCheckout() {
+                document.getElementById("checkout-modal").classList.add("hidden");
+                document.getElementById("checkout-form").reset();
+            }
+
+            // ----------------------------------------------------------
+            // 8. TRACK ORDER & MY ORDERS
+            // ----------------------------------------------------------
+            function renderTrackList(matches, emptyMsg) {
+                var box = document.getElementById("track-results");
+                if (!matches.length) {
+                    box.innerHTML = '<div class="text-center py-6 text-sm text-slate-400"><i class="fa-solid fa-circle-info text-amber-400 text-xl mb-2 block"></i>' + escapeHtml(emptyMsg) + '</div>';
+                    return;
+                }
+                box.innerHTML = matches.map(function (o) {
+                    return '<div class="rounded-2xl bg-black/70 border border-white/10 p-4 space-y-1.5">' +
+                        '<div class="flex items-center justify-between gap-2">' +
+                            '<span class="font-mono font-bold text-cyan-300 text-sm">' + escapeHtml(o.orderId) + '</span>' +
+                            '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ' + getStatusClass(o.status) + '">' + escapeHtml(o.status) + '</span>' +
+                        '</div>' +
+                        '<p class="text-sm font-bold text-white">' + escapeHtml(o.serviceName) + ' — ' + escapeHtml(o.plan) + '</p>' +
+                        '<p class="text-xs text-slate-300">' + formatBDT(o.price) + ' • ' + escapeHtml(o.paymentMethod) + ' • TrxID: <span class="font-mono">' + escapeHtml(o.trxId) + '</span></p>' +
+                        '<p class="text-xs text-cyan-300/90 break-all"><i class="fa-regular fa-envelope mr-1"></i> ' + escapeHtml(o.serviceEmail || "N/A") + '</p>' +
+                        (o.whatsapp ? '<p class="text-xs text-emerald-300 font-mono"><i class="fa-brands fa-whatsapp mr-1"></i> ' + escapeHtml(o.whatsapp) + '</p>' : '') +
+                    '</div>';
+                }).join("");
+            }
+
+            function openTrackModal(prefill) {
+                document.getElementById("track-modal-title").textContent = "Track Order";
+                document.getElementById("track-modal").classList.remove("hidden");
+                if (prefill) {
+                    document.getElementById("track-modal-input").value = prefill;
+                    var q = prefill.toUpperCase();
+                    var found = state.orders.filter(function (o) {
+                        return String(o.orderId || "").toUpperCase() === q;
+                    });
+                    renderTrackList(found, "এই Order ID দিয়ে কোনো অর্ডার পাওয়া যায়নি।");
+                } else {
+                    document.getElementById("track-results").innerHTML = "";
+                }
+            }
+
+            function openMyOrdersModal() {
+                document.getElementById("user-dropdown").classList.add("hidden");
+                if (!state.currentUser) return openAuthModal("login", false);
+                document.getElementById("track-modal-title").textContent = "My Orders";
+                document.getElementById("track-modal").classList.remove("hidden");
+                var mine = state.orders.filter(function (o) {
+                    return normalizeIdentity(o.userId) === normalizeIdentity(state.currentUser.email);
+                });
+                renderTrackList(mine, "আপনার অ্যাকাউন্টে এখনো কোনো অর্ডার নেই।");
+            }
+
+            // ----------------------------------------------------------
+            // 9. ADMIN PANEL
+            // ----------------------------------------------------------
+            function updateBadges() {
+                var pending = state.orders.filter(function (o) { return o.status === "Pending"; }).length;
+                var completed = state.orders.filter(function (o) { return o.status === "Completed"; }).length;
+                var revenue = state.orders.reduce(function (sum, o) {
+                    return o.status !== "Cancelled" ? sum + Number(o.price || 0) : sum;
+                }, 0);
+
+                var badge = document.getElementById("admin-pending-badge");
+                if (badge) {
+                    if (pending > 0) {
+                        badge.textContent = pending;
+                        badge.classList.remove("hidden");
+                    } else {
+                        badge.classList.add("hidden");
+                    }
+                }
+
+                document.getElementById("kpi-total-orders").textContent = state.orders.length;
+                document.getElementById("kpi-pending-orders").textContent = pending;
+                document.getElementById("kpi-completed-orders").textContent = completed;
+                document.getElementById("kpi-total-revenue").textContent = formatBDT(revenue);
+                document.getElementById("admin-orders-count").textContent = state.orders.length;
+                document.getElementById("admin-users-count").textContent = state.users.length;
+            }
+
+            function renderAdminOrders() {
+                updateBadges();
+                var search = (document.getElementById("admin-search-input").value || "").toLowerCase().trim();
+                var statusF = document.getElementById("admin-status-filter").value;
+
+                var filtered = state.orders.filter(function (o) {
+                    var matchStatus = statusF === "All" || o.status === statusF;
+                    var hay = [
+                        o.orderId, o.userName, o.serviceName,
+                        o.serviceEmail, o.whatsapp, o.senderNumber, o.trxId
+                    ].join(" ").toLowerCase();
+                    return matchStatus && (!search || hay.indexOf(search) !== -1);
+                });
+
+                var tbody = document.getElementById("admin-orders-tbody");
+                if (!filtered.length) {
+                    tbody.innerHTML = '<tr><td colspan="7" class="py-12 text-center text-slate-400">কোনো অর্ডার পাওয়া যায়নি।</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = filtered.map(function (o) {
+                    var dt = o.createdAt ? new Date(o.createdAt).toLocaleString("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
+                    var waDigits = String(o.whatsapp || "").replace(/\D/g, "");
+                    if (waDigits.length === 11 && waDigits.indexOf("01") === 0) waDigits = "88" + waDigits;
+                    else if (waDigits.length > 0 && waDigits.indexOf("88") !== 0) waDigits = "88" + waDigits;
+                    var waLink = waDigits ? "https://wa.me/" + waDigits : "";
+
+                    return '<tr class="hover:bg-white/[0.03] transition">' +
+                        '<td class="py-3.5 px-4">' +
+                            '<span class="font-mono font-bold text-cyan-300 block">' + escapeHtml(o.orderId) + '</span>' +
+                            '<span class="text-[11px] text-slate-400">' + escapeHtml(dt) + '</span>' +
+                        '</td>' +
+                        '<td class="py-3.5 px-4 space-y-0.5">' +
+                            '<p class="font-semibold text-white">' + escapeHtml(o.userName || "Customer") + '</p>' +
+                            '<p class="text-[11px] text-cyan-300 break-all"><i class="fa-regular fa-envelope mr-1"></i>' + escapeHtml(o.serviceEmail || "N/A") + '</p>' +
+                            (o.whatsapp ? '<div class="flex items-center gap-1.5 pt-0.5">' +
+                                '<span class="text-[11px] text-emerald-300 font-mono"><i class="fa-brands fa-whatsapp mr-1"></i>' + escapeHtml(o.whatsapp) + '</span>' +
+                                '<a href="' + waLink + '" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-300 text-[10px] font-bold transition">Chat</a>' +
+                            '</div>' : '') +
+                        '</td>' +
+                        '<td class="py-3.5 px-4">' +
+                            '<p class="font-semibold text-white">' + escapeHtml(o.serviceName) + '</p>' +
+                            '<p class="text-xs text-slate-400">' + escapeHtml(o.plan) + '</p>' +
+                        '</td>' +
+                        '<td class="py-3.5 px-4 font-bold text-white">' + formatBDT(o.price) + '</td>' +
+                        '<td class="py-3.5 px-4">' +
+                            '<span class="text-xs font-bold ' + (o.paymentMethod === "bKash" ? "text-pink-400" : "text-orange-400") + '">' + escapeHtml(o.paymentMethod) + '</span>' +
+                            '<p class="text-[11px] text-slate-400 font-mono">From: ' + escapeHtml(o.senderNumber || "N/A") + '</p>' +
+                            '<p class="font-mono text-xs text-slate-200">' + escapeHtml(o.trxId) + '</p>' +
+                        '</td>' +
+                        '<td class="py-3.5 px-4">' +
+                            '<select data-action="change-status" data-order-id="' + escapeHtml(o.orderId) + '" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border bg-black/80 ' + getStatusClass(o.status) + ' focus:outline-none">' +
+                                ["Pending", "Processing", "Completed", "Cancelled"].map(function (st) {
+                                    return '<option value="' + st + '"' + (o.status === st ? " selected" : "") + '>' + st + '</option>';
+                                }).join("") +
+                            '</select>' +
+                        '</td>' +
+                        '<td class="py-3.5 px-4 text-right">' +
+                            '<button type="button" data-action="delete-order" data-order-id="' + escapeHtml(o.orderId) + '" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 text-xs transition" title="Delete Order">' +
+                                '<i class="fa-solid fa-trash"></i>' +
+                            '</button>' +
+                        '</td>' +
+                    '</tr>';
+                }).join("");
+            }
+
+            function renderAdminUsers() {
+                updateBadges();
+                var search = (document.getElementById("admin-search-input").value || "").toLowerCase().trim();
+                var filtered = state.users.filter(function (u) {
+                    var hay = [u.name || u.fullName, u.username, u.email].join(" ").toLowerCase();
+                    return !search || hay.indexOf(search) !== -1;
+                });
+
+                var tbody = document.getElementById("admin-users-tbody");
+                if (!filtered.length) {
+                    tbody.innerHTML = '<tr><td colspan="4" class="py-12 text-center text-slate-400">কোনো ইউজার পাওয়া যায়নি।</td></tr>';
+                    return;
+                }
+                tbody.innerHTML = filtered.map(function (u) {
+                    var count = state.orders.filter(function (o) {
+                        return normalizeIdentity(o.userId) === normalizeIdentity(u.email);
+                    }).length;
+                    return '<tr class="hover:bg-white/[0.03] transition">' +
+                        '<td class="py-3.5 px-4 font-semibold text-white">' + escapeHtml(u.name || u.fullName || u.username) + '</td>' +
+                        '<td class="py-3.5 px-4 font-mono text-cyan-300">@' + escapeHtml(u.username) + '</td>' +
+                        '<td class="py-3.5 px-4 text-slate-300">' + escapeHtml(u.email) + '</td>' +
+                        '<td class="py-3.5 px-4 text-right font-bold text-violet-300">' + count + '</td>' +
+                    '</tr>';
+                }).join("");
+            }
+
+            function switchAdminTab(tab) {
+                state.activeAdminTab = tab;
+                var oBtn = document.getElementById("admin-tab-orders");
+                var uBtn = document.getElementById("admin-tab-users");
+                var oSec = document.getElementById("admin-orders-section");
+                var uSec = document.getElementById("admin-users-section");
+                var stFilter = document.getElementById("admin-status-filter");
+
+                if (tab === "orders") {
+                    oBtn.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-violet-600 to-cyan-600 text-white shadow transition";
+                    uBtn.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold glass text-slate-300 hover:text-white hover:bg-white/10 transition";
+                    oSec.classList.remove("hidden");
+                    uSec.classList.add("hidden");
+                    stFilter.classList.remove("hidden");
+                    renderAdminOrders();
+                } else {
+                    uBtn.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-violet-600 to-cyan-600 text-white shadow transition";
+                    oBtn.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold glass text-slate-300 hover:text-white hover:bg-white/10 transition";
+                    uSec.classList.remove("hidden");
+                    oSec.classList.add("hidden");
+                    stFilter.classList.add("hidden");
+                    renderAdminUsers();
+                }
+            }
+
+            function showStorefront() {
+                document.getElementById("admin-panel-view").classList.add("hidden");
+                document.getElementById("storefront-view").classList.remove("hidden");
+            }
+
+            function showAdminPanel() {
+                if (!isAdminUser(state.currentUser)) {
+                    showStorefront();
+                    return;
+                }
+                document.getElementById("storefront-view").classList.add("hidden");
+                document.getElementById("admin-panel-view").classList.remove("hidden");
+                switchAdminTab(state.activeAdminTab);
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+
+            // ----------------------------------------------------------
+            // 10. EVENT BINDINGS
+            // ----------------------------------------------------------
+            function bindPasswordToggle(btnId, inputId) {
+                var btn = document.getElementById(btnId);
+                var input = document.getElementById(inputId);
+                if (!btn || !input) return;
+                btn.addEventListener("click", function () {
+                    var isHidden = input.type === "password";
+                    input.type = isHidden ? "text" : "password";
+                    btn.innerHTML = isHidden
+                        ? '<i class="fa-regular fa-eye-slash"></i>'
+                        : '<i class="fa-regular fa-eye"></i>';
+                });
+            }
+
+            function bindEvents() {
+                // Backdrop click closes any open modal
+                document.querySelectorAll('[data-modal-backdrop="true"]').forEach(function (modalEl) {
+                    modalEl.addEventListener("click", function (e) {
+                        if (e.target === modalEl) {
+                            modalEl.classList.add("hidden");
+                        }
+                    });
+                });
+
+                // Header Auth Buttons
+                document.getElementById("open-login-btn").addEventListener("click", function () { openAuthModal("login", false); });
+                document.getElementById("open-register-btn").addEventListener("click", function () { openAuthModal("register", false); });
+                document.getElementById("user-menu-toggle").addEventListener("click", function (e) {
+                    e.stopPropagation();
+                    document.getElementById("user-dropdown").classList.toggle("hidden");
+                });
+                document.addEventListener("click", function () {
+                    document.getElementById("user-dropdown").classList.add("hidden");
+                });
+                document.getElementById("btn-my-orders").addEventListener("click", openMyOrdersModal);
+                document.getElementById("btn-open-admin").addEventListener("click", function () {
+                    document.getElementById("user-dropdown").classList.add("hidden");
+                    if (isAdminUser(state.currentUser)) {
+                        state.isAdminLoggedIn = true;
+                        showAdminPanel();
+                    }
+                });
+                document.getElementById("btn-logout-user").addEventListener("click", function () {
+                    state.currentUser = null;
+                    state.isAdminLoggedIn = false;
+                    safeRemove(KEYS.SESSION);
+                    updateAuthUI();
+                    showStorefront();
+                    showToast("Logout সফল হয়েছে।", "info");
+                });
+
+                // Brand & Navigation Links
+                document.getElementById("brand-logo-link").addEventListener("click", showStorefront);
+                document.getElementById("nav-services-link").addEventListener("click", showStorefront);
+                document.getElementById("nav-track-link").addEventListener("click", function () { openTrackModal(""); });
+                document.getElementById("hero-track-btn").addEventListener("click", function () { openTrackModal(""); });
+
+                // Category Filter Tabs
+                document.getElementById("category-tabs").addEventListener("click", function (e) {
+                    var btn = e.target.closest(".cat-tab");
+                    if (!btn) return;
+                    state.activeCategory = btn.getAttribute("data-cat");
+                    document.querySelectorAll(".cat-tab").forEach(function (t) {
+                        t.className = "cat-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold glass text-slate-300 hover:text-white hover:bg-white/10 transition";
+                    });
+                    btn.className = "cat-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-violet-600 to-cyan-600 text-white shadow-lg transition";
+                    renderServices();
+                });
+
+                // Services Grid Event Delegation (Plan Select + Order Now)
+                document.getElementById("services-grid").addEventListener("click", function (e) {
+                    var planBtn = e.target.closest('[data-action="select-plan"]');
+                    if (planBtn) {
+                        var sid = planBtn.getAttribute("data-service");
+                        var idx = parseInt(planBtn.getAttribute("data-index"), 10);
+                        state.selectedPlans[sid] = isNaN(idx) ? 0 : idx;
+                        renderServices();
+                        return;
+                    }
+                    var orderBtn = e.target.closest('[data-action="order-now"]');
+                    if (orderBtn) {
+                        openCheckout(orderBtn.getAttribute("data-service"));
+                    }
+                });
+
+                // Auth Modal Events
+                document.getElementById("close-auth-btn").addEventListener("click", function () {
+                    state.pendingOrderServiceId = null;
+                    closeAuthModal();
+                });
+                document.getElementById("tab-login-btn").addEventListener("click", function () { switchAuthTab("login"); });
+                document.getElementById("tab-register-btn").addEventListener("click", function () { switchAuthTab("register"); });
+
+                bindPasswordToggle("toggle-login-pw", "login-password");
+                bindPasswordToggle("toggle-reg-pw", "reg-password");
+
+                document.getElementById("login-form").addEventListener("submit", function (e) {
+                    e.preventDefault();
+                    var id = normalizeIdentity(document.getElementById("login-identifier").value);
+                    var pw = normalizePassword(document.getElementById("login-password").value);
+                    var err = document.getElementById("login-error");
+
+                    var storedUsers = safeGet(KEYS.USERS, []);
+                    if (Array.isArray(storedUsers) && storedUsers.length > 0) {
+                        state.users = storedUsers;
+                    }
+
+                    var account = state.users.find(function (u) {
+                        return normalizeIdentity(u && u.email) === id || normalizeIdentity(u && u.username) === id;
+                    });
+                    if (!account) {
+                        err.textContent = "এই Email বা Username দিয়ে কোনো অ্যাকাউন্ট পাওয়া যায়নি!";
+                        err.classList.remove("hidden");
+                        return;
+                    }
+                    if (normalizePassword(account.password) !== pw) {
+                        err.textContent = "ভুল Password! আবার চেষ্টা করুন।";
+                        err.classList.remove("hidden");
+                        return;
+                    }
+                    err.classList.add("hidden");
+                    document.getElementById("login-form").reset();
+                    completeLogin(account);
+                });
+
+                document.getElementById("register-form").addEventListener("submit", function (e) {
+                    e.preventDefault();
+                    var name = String(document.getElementById("reg-fullname").value || "").trim();
+                    var username = normalizeIdentity(document.getElementById("reg-username").value);
+                    var email = normalizeIdentity(document.getElementById("reg-email").value);
+                    var password = normalizePassword(document.getElementById("reg-password").value);
+                    var err = document.getElementById("register-error");
+
+                    var storedUsers = safeGet(KEYS.USERS, []);
+                    if (Array.isArray(storedUsers)) {
+                        state.users = storedUsers;
+                    }
+
+                    if (state.users.some(function (u) { return normalizeIdentity(u && u.username) === username; })) {
+                        err.textContent = "এই Username আগে থেকেই ব্যবহৃত হয়েছে। অন্য Username দিন অথবা Login করুন।";
+                        err.classList.remove("hidden");
+                        return;
+                    }
+                    if (state.users.some(function (u) { return normalizeIdentity(u && u.email) === email; })) {
+                        err.textContent = "এই Email দিয়ে আগেই অ্যাকাউন্ট খোলা হয়েছে। অনুগ্রহ করে Login করুন!";
+                        err.classList.remove("hidden");
+                        return;
+                    }
+                    err.classList.add("hidden");
+                    var newUser = {
+                        name: name,
+                        username: username,
+                        email: email,
+                        password: password,
+                        createdAt: new Date().toISOString()
+                    };
+                    state.users.unshift(newUser);
+                    safeSet(KEYS.USERS, state.users);
+                    updateBadges();
+                    document.getElementById("register-form").reset();
+                    completeLogin(newUser);
+                });
+
+                // Checkout Modal Events
+                document.getElementById("close-checkout-btn").addEventListener("click", closeCheckout);
+                document.getElementById("success-done-btn").addEventListener("click", closeCheckout);
+                document.getElementById("pay-btn-bkash").addEventListener("click", function () { selectPayment("bKash"); });
+                document.getElementById("pay-btn-nagad").addEventListener("click", function () { selectPayment("Nagad"); });
+                document.getElementById("copy-pay-num-btn").addEventListener("click", function () {
+                    var num = document.getElementById("pay-number").textContent;
+                    copyText(num);
+                    showToast("নাম্বার কপি হয়েছে: " + num, "success");
+                });
+                document.getElementById("copy-order-id-btn").addEventListener("click", function () {
+                    var oid = document.getElementById("success-order-id").textContent;
+                    copyText(oid);
+                    showToast("অর্ডার আইডি কপি হয়েছে: " + oid, "success");
+                });
+
+                document.getElementById("checkout-form").addEventListener("submit", function (e) {
+                    e.preventDefault();
+                    if (!state.currentCheckout || !state.currentUser) return;
+
+                    var serviceEmail = document.getElementById("cust-service-email").value.trim();
+                    var whatsapp = document.getElementById("cust-whatsapp").value.trim();
+                    var senderNumber = document.getElementById("cust-phone").value.trim();
+                    var trxId = document.getElementById("cust-trx").value.trim().toUpperCase();
+
+                    if (!serviceEmail) {
+                        showToast("অনুগ্রহ করে Service Email দিন।", "error");
+                        return;
+                    }
+                    if (!whatsapp) {
+                        showToast("অনুগ্রহ করে আপনার WhatsApp নাম্বার দিন।", "error");
+                        return;
+                    }
+
+                    var oid = "NP-" + Math.floor(10000 + Math.random() * 90000);
+                    var order = {
+                        orderId: oid,
+                        serviceName: state.currentCheckout.svc.emoji + " " + state.currentCheckout.svc.name,
+                        plan: state.currentCheckout.plan.label,
+                        price: state.currentCheckout.plan.price,
+                        userId: state.currentUser.email,
+                        userName: state.currentUser.name || state.currentUser.username,
+                        serviceEmail: serviceEmail,
+                        whatsapp: whatsapp,
+                        senderNumber: senderNumber,
+                        trxId: trxId,
+                        paymentMethod: state.selectedPayment,
+                        status: "Pending",
+                        createdAt: new Date().toISOString()
+                    };
+
+                    state.orders.unshift(order);
+                    safeSet(KEYS.ORDERS, state.orders);
+                    updateBadges();
+                    if (state.isAdminLoggedIn) renderAdminOrders();
+
+                    document.getElementById("success-order-id").textContent = oid;
+                    document.getElementById("success-order-details").innerHTML =
+                        '<div class="flex justify-between gap-2"><span class="text-slate-400">Service:</span><span class="font-semibold text-white text-right">' + escapeHtml(order.serviceName) + ' (' + escapeHtml(order.plan) + ')</span></div>' +
+                        '<div class="flex justify-between gap-2"><span class="text-slate-400">Price:</span><span class="font-bold text-cyan-300">' + formatBDT(order.price) + '</span></div>' +
+                        '<div class="flex justify-between gap-2"><span class="text-slate-400">Payment:</span><span class="text-white">' + escapeHtml(order.paymentMethod) + ' • ' + escapeHtml(order.trxId) + '</span></div>' +
+                        '<div class="flex justify-between gap-2"><span class="text-slate-400">Service Email:</span><span class="text-cyan-300 break-all text-right">' + escapeHtml(order.serviceEmail) + '</span></div>' +
+                        '<div class="flex justify-between gap-2"><span class="text-slate-400">WhatsApp:</span><span class="text-emerald-300 font-mono">' + escapeHtml(order.whatsapp) + '</span></div>';
+
+                    document.getElementById("checkout-form").classList.add("hidden");
+                    document.getElementById("checkout-success").classList.remove("hidden");
+                    playChime();
+                    showToast("অর্ডার " + oid + " সফলভাবে জমা হয়েছে!", "success");
+                });
+
+                // Track Order Events
+                document.getElementById("quick-track-form").addEventListener("submit", function (e) {
+                    e.preventDefault();
+                    openTrackModal(document.getElementById("quick-track-input").value.trim());
+                });
+                document.getElementById("close-track-btn").addEventListener("click", function () {
+                    document.getElementById("track-modal").classList.add("hidden");
+                });
+                document.getElementById("track-modal-form").addEventListener("submit", function (e) {
+                    e.preventDefault();
+                    var q = document.getElementById("track-modal-input").value.trim().toUpperCase();
+                    var found = state.orders.filter(function (o) {
+                        return String(o.orderId || "").toUpperCase() === q;
+                    });
+                    renderTrackList(found, "এই Order ID দিয়ে কোনো অর্ডার পাওয়া যায়নি।");
+                });
+
+                // Admin Panel Events
+                document.getElementById("btn-back-store").addEventListener("click", showStorefront);
+                document.getElementById("btn-admin-logout").addEventListener("click", function () {
+                    state.currentUser = null;
+                    state.isAdminLoggedIn = false;
+                    safeRemove(KEYS.SESSION);
+                    updateAuthUI();
+                    showStorefront();
+                    showToast("Admin থেকে Logout হয়েছে।", "info");
+                });
+                document.getElementById("admin-tab-orders").addEventListener("click", function () { switchAdminTab("orders"); });
+                document.getElementById("admin-tab-users").addEventListener("click", function () { switchAdminTab("users"); });
+                document.getElementById("admin-search-input").addEventListener("input", function () {
+                    if (state.activeAdminTab === "orders") renderAdminOrders();
+                    else renderAdminUsers();
+                });
+                document.getElementById("admin-status-filter").addEventListener("change", renderAdminOrders);
+
+                document.getElementById("admin-orders-tbody").addEventListener("change", function (e) {
+                    if (e.target.getAttribute("data-action") === "change-status") {
+                        var oid = e.target.getAttribute("data-order-id");
+                        var newStatus = e.target.value;
+                        var ord = state.orders.find(function (o) { return o.orderId === oid; });
+                        if (ord) {
+                            ord.status = newStatus;
+                            safeSet(KEYS.ORDERS, state.orders);
+                            renderAdminOrders();
+                            showToast(oid + " স্ট্যাটাস আপডেট হয়েছে: " + newStatus, "success");
+                        }
+                    }
+                });
+                document.getElementById("admin-orders-tbody").addEventListener("click", function (e) {
+                    var delBtn = e.target.closest('[data-action="delete-order"]');
+                    if (delBtn) {
+                        var oid = delBtn.getAttribute("data-order-id");
+                        state.orders = state.orders.filter(function (o) { return o.orderId !== oid; });
+                        safeSet(KEYS.ORDERS, state.orders);
+                        renderAdminOrders();
+                        showToast("অর্ডার " + oid + " ডিলিট করা হয়েছে।", "info");
+                    }
+                });
+
+                // Real-time Cross-Tab Sync
+                window.addEventListener("storage", function (e) {
+                    if (e.key === KEYS.ORDERS) {
+                        state.orders = safeGet(KEYS.ORDERS, []);
+                        updateBadges();
+                        if (state.isAdminLoggedIn && state.activeAdminTab === "orders") {
+                            renderAdminOrders();
+                            playChime();
+                            showToast("নতুন অর্ডার সিঙ্ক হয়েছে!", "info");
+                        }
+                    }
+                    if (e.key === KEYS.USERS) {
+                        state.users = safeGet(KEYS.USERS, []);
+                        updateBadges();
+                        if (state.isAdminLoggedIn && state.activeAdminTab === "users") {
+                            renderAdminUsers();
+                        }
+                    }
+                });
+            }
+
+            // Initialize App
+            document.addEventListener("DOMContentLoaded", function () {
+                loadData();
+                if (isAdminUser(state.currentUser)) {
+                    state.isAdminLoggedIn = true;
+                }
+                updateAuthUI();
+                updateBadges();
+                renderServices();
+                bindEvents();
+            });
+        })();
+    </script>
+</body>
+</html>
