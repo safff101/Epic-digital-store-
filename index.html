@@ -17,7 +17,6 @@
       --purple: #8b5cf6;
       --pink: #ec4899;
       --wa: #25d366;
-      --wa-dark: #16a34a;
     }
 
     * {
@@ -49,7 +48,7 @@
     .nav {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 14px 20px;
+      padding: 12px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -58,7 +57,7 @@
 
     .brand {
       font-family: 'Inter', sans-serif;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 700;
       background: linear-gradient(90deg, #a78bfa, #f472b6);
       -webkit-background-clip: text;
@@ -69,12 +68,12 @@
     .nav-wa {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       background: var(--wa);
       color: #041b0c;
       font-weight: 700;
-      font-size: 0.9rem;
-      padding: 8px 14px;
+      font-size: 0.8rem;
+      padding: 6px 11px;
       border-radius: 999px;
       text-decoration: none;
       transition: transform 0.2s, background 0.2s;
@@ -88,12 +87,12 @@
     .hero {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 46px 20px 24px;
+      padding: 44px 20px 22px;
       text-align: center;
     }
 
     .hero h1 {
-      font-size: clamp(1.7rem, 4vw, 2.7rem);
+      font-size: clamp(1.7rem, 4vw, 2.6rem);
       font-weight: 700;
       margin-bottom: 10px;
       line-height: 1.25;
@@ -103,7 +102,7 @@
       color: var(--muted);
       max-width: 640px;
       margin: 0 auto;
-      font-size: 1rem;
+      font-size: 0.98rem;
     }
 
     .filters {
@@ -111,7 +110,7 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 10px;
-      margin: 26px auto 12px;
+      margin: 24px auto 12px;
       padding: 0 20px;
       max-width: 1180px;
     }
@@ -121,9 +120,9 @@
       color: #e2e8f0;
       border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 999px;
-      padding: 8px 16px;
+      padding: 7px 15px;
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       cursor: pointer;
       transition: all 0.2s;
     }
@@ -140,7 +139,7 @@
       margin: 20px auto 60px;
       padding: 0 20px;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
       gap: 18px;
     }
 
@@ -148,7 +147,7 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 20px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -170,7 +169,7 @@
     }
 
     .service-title {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 700;
       display: flex;
       align-items: center;
@@ -201,7 +200,7 @@
       border-radius: 10px;
       padding: 8px 10px;
       font-family: inherit;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       cursor: pointer;
       transition: all 0.18s;
       text-align: center;
@@ -209,7 +208,7 @@
 
     .plan-btn strong {
       display: block;
-      font-size: 1rem;
+      font-size: 0.98rem;
       color: #fff;
     }
 
@@ -218,19 +217,23 @@
       border-color: #a855f7;
     }
 
+    .card-footer {
+      display: flex;
+      justify-content: flex-end;
+    }
+
     .wa-order-btn {
-      width: 100%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 9px;
+      gap: 6px;
       background: var(--wa);
       color: #03210d;
       text-decoration: none;
       font-weight: 700;
-      font-size: 0.96rem;
-      padding: 11px 14px;
-      border-radius: 12px;
+      font-size: 0.82rem;
+      padding: 6px 12px;
+      border-radius: 999px;
       transition: background 0.2s, transform 0.18s;
     }
 
@@ -240,15 +243,9 @@
     }
 
     .wa-icon {
-      width: 20px;
-      height: 20px;
+      width: 15px;
+      height: 15px;
       flex-shrink: 0;
-    }
-
-    .note {
-      font-size: 0.78rem;
-      color: var(--muted);
-      text-align: center;
     }
 
     footer {
@@ -268,14 +265,14 @@
         <svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.46 0 .1 5.36.1 11.95c0 2.1.55 4.16 1.6 5.97L0 24l6.24-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.58 0 11.94-5.36 11.95-11.95a11.87 11.87 0 0 0-3.48-8.41ZM12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.7.97.99-3.6-.24-.37a9.86 9.86 0 0 1-1.51-5.26C2.19 6.51 6.6 2.1 12.05 2.1a9.8 9.8 0 0 1 6.97 2.89 9.8 9.8 0 0 1 2.89 6.97c0 5.44-4.42 9.84-9.86 9.84Zm5.4-7.37c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
         </svg>
-        01846-008588
+        WhatsApp
       </a>
     </div>
   </header>
 
   <main id="home">
     <section class="hero">
-      <h1> সকল প্রিমিয়াম সার্ভিস এখন সাশ্রয়ী মূল্যে!</h1>
+      <h1>✨ সকল প্রিমিয়াম সার্ভিস এখন সাশ্রয়ী মূল্যে!</h1>
       <p>ওয়েবসাইট থেকে সরাসরি অর্ডার করা যাবে না। যেকোনো সার্ভিস নিতে নিচের WhatsApp বাটনে ক্লিক করে সরাসরি সেলারের সাথে যোগাযোগ করুন।</p>
     </section>
 
@@ -290,7 +287,7 @@
   </main>
 
   <footer>
-    © 2026 NextPremium BD • যোগাযোগ ও অর্ডার: WhatsApp <strong>01846-008588</strong>
+    © 2026 NextPremium BD • যোগাযোগ ও অর্ডারের জন্য WhatsApp ব্যবহার করুন
   </footer>
 
   <script>
@@ -450,12 +447,11 @@
                 </div>
               </div>
               <div class="plans">${plansHtml}</div>
-              <div>
+              <div class="card-footer">
                 <a class="wa-order-btn" href="${waHref}" target="_blank" rel="noopener">
                   ${waSvg}
-                  WhatsApp-এ যোগাযোগ করুন
+                  WhatsApp
                 </a>
-                <div class="note">সরাসরি 01846-008588 নম্বরে চ্যাট ওপেন হবে</div>
               </div>
             </article>
           `;
